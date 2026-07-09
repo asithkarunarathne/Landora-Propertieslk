@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Landora Properties - Find your premium luxury villa, penthouse apartment, development land parcel, or commercial headquarters with trusted transaction transparency.">
+  <meta name="keywords" content="real estate, luxury homes, land for sale, apartments, commercial properties, Malibu villa, Manhattan penthouse">
+  <meta name="author" content="Landora Properties">
+  
+  <title>Landora Properties | Luxury Estates, Homes, Land & Commercial Properties</title>
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER / NAVIGATION
+       ========================================================================== -->
+  <header>
+    <div class="container header-container">
+      <a href="#" class="logo" aria-label="Landora Properties Home">
+        <div class="logo-icon">L</div>
+        <div class="logo-text">LANDORA<span>PROPERTIES</span></div>
+      </a>
+      
+      <nav id="navMenu">
+        <ul class="nav-menu">
+          <li><a href="#" class="nav-link">Home</a></li>
+          <li><a href="#featured" class="nav-link">Featured</a></li>
+          <li><a href="#latest" class="nav-link">Properties</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#calculator" class="nav-link">Mortgage</a></li>
+          <li><a href="#agents" class="nav-link">Agents</a></li>
+          <li><a href="#blog" class="nav-link">Insights</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Wishlist toggle -->
+        <button class="btn-icon" id="wishlistToggle" aria-label="View Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge-count" id="wishlistBadge" style="display: none;">0</span>
+        </button>
+        
+        <!-- Login/Register button -->
+        <button class="btn btn-primary btn-sm" id="loginToggle">
+          <i class="fa-solid fa-user"></i> Login / Register
+        </button>
+        
+        <!-- Mobile menu icon -->
+        <i class="fa-solid fa-bars mobile-nav-toggle" id="mobileNavToggle"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <section class="hero">
+    <div class="hero-slider">
+      <!-- Generated premium hero image -->
+      <div class="hero-slide active" style="background-image: url('assets/hero.png');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1600&h=900');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1600&h=900');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title reveal active">Find Your <span>Signature</span> Address</h1>
+        <p class="hero-tagline reveal active">Your Trusted Partner in Finding the Perfect Property. Specializing in luxury villas, residential plots, apartments, and corporate offices.</p>
+        <div class="hero-buttons reveal active">
+          <a href="#latest" class="btn btn-primary">View Properties</a>
+          <a href="#contact" class="btn btn-secondary">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SEARCH & FILTER PANEL
+       ========================================================================== -->
+  <div class="container">
+    <div class="search-panel reveal active">
+      <div class="search-grid">
+        <div class="form-group">
+          <label for="filterLocation">Location</label>
+          <input type="text" id="filterLocation" class="form-input" placeholder="e.g. Malibu, Napa Valley, Manhattan">
+        </div>
+        <div class="form-group">
+          <label for="filterType">Property Type</label>
+          <select id="filterType" class="form-select">
+            <option value="">All Types</option>
+            <option value="house">House / Villa</option>
+            <option value="apartment">Apartment</option>
+            <option value="land">Development Land</option>
+            <option value="commercial">Commercial Space</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filterPrice">Price Range</label>
+          <select id="filterPrice" class="form-select">
+            <option value="">Any Price</option>
+            <option value="0-100000000">Under Rs. 100M</option>
+            <option value="100000000-300000000">Rs. 100M - Rs. 300M</option>
+            <option value="300000000-800000000">Rs. 300M - Rs. 800M</option>
+            <option value="800000000-1500000000">Rs. 800M - Rs. 1.5B</option>
+            <option value="1500000000-999999999999">Rs. 1.5B+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filterBeds">Min Bedrooms</label>
+          <select id="filterBeds" class="form-select">
+            <option value="">Any</option>
+            <option value="2">2+ Beds</option>
+            <option value="3">3+ Beds</option>
+            <option value="4">4+ Beds</option>
+            <option value="5">5+ Beds</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filterLand">Land Area</label>
+          <select id="filterLand" class="form-select">
+            <option value="">Any Size</option>
+            <option value="under-1a">Under 1 Acre</option>
+            <option value="1a">1+ Acre</option>
+            <option value="5a">5+ Acres</option>
+          </select>
+        </div>
+        <div>
+          <button class="btn btn-primary" id="searchBtn" style="width: 100%; height: 50px;">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+          </button>
+        </div>
+      </div>
+      <div class="search-actions">
+        <a href="#" class="advanced-filters-btn" id="advancedFiltersToggle">
+          <i class="fa-solid fa-sliders"></i> Advanced Filter Details <i class="fa-solid fa-chevron-down" style="font-size:0.75rem;"></i>
+        </a>
+        <button class="btn btn-outline btn-sm" id="resetFiltersBtn" style="padding: 6px 12px; font-size: 0.8rem;">
+          <i class="fa-solid fa-arrows-rotate"></i> Reset
+        </button>
+      </div>
+      
+      <!-- Collapsible Advanced Filters -->
+      <div class="advanced-filters-panel" id="advancedFiltersPanel">
+        <div style="grid-column: span 4; color: var(--neutral-gray-dark); font-size: 0.85rem; font-weight: 500;">
+          * All properties verified by Landora legal standards. Comparison lists can be initiated below.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       FEATURED PROPERTIES SECTION
+       ========================================================================== -->
+  <section class="section" id="featured">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Curated Collection</span>
+        <h2 class="section-title">Featured Listings</h2>
+        <p class="section-desc">Hand-selected premium properties demonstrating peak architectural design and landscape prestige.</p>
+      </div>
+      
+      <div class="property-grid" id="featuredPropertyGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       ABOUT US SECTION
+       ========================================================================== -->
+  <section class="section section-bg-slate" id="about">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+        <div class="reveal">
+          <div style="position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg);">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=800&h=700" alt="Landora office presentation" style="width:100%; height:450px; object-fit:cover;">
+            <div style="position: absolute; bottom: 30px; left: 30px; background-color: rgba(10,17,40,0.92); border: 1px solid var(--accent-gold); padding: 24px; border-radius: var(--radius-md);">
+              <h4 style="color: var(--accent-gold); font-size: 2.2rem; font-weight: 800; font-family:var(--font-sans); margin-bottom: 2px;">12+</h4>
+              <p style="color: var(--neutral-white); font-size: 0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Years Expert Experience</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="reveal">
+          <span class="section-subtitle">Luxury Real Estate Experts</span>
+          <h2 class="section-title" style="color:var(--neutral-white);">Trusted Partner in Premium Property Acquisition</h2>
+          <p style="color: var(--neutral-gray-medium); margin-bottom: 24px; font-size: 1.05rem;">
+            At Landora Properties, we guide clients through acquiring, developing, and transitioning land parcels, architectural residences, apartments, and corporate commercial structures. 
+          </p>
+          <p style="color: var(--neutral-gray-medium); margin-bottom: 35px; font-size: 0.95rem;">
+            Our mission is anchored in transparency and market precision. By employing rigid legal vetting, comprehensive site inspections, and deep data analytics, we ensure every transaction represents long-term security.
+          </p>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+            <div>
+              <h4 style="color: var(--accent-gold); font-size: 1.15rem; margin-bottom: 8px;"><i class="fa-solid fa-eye"></i> Our Vision</h4>
+              <p style="color: var(--neutral-gray-medium); font-size: 0.85rem;">To elevate real estate transactions through institutional vetting, bringing trust back to premium investments.</p>
+            </div>
+            <div>
+              <h4 style="color: var(--accent-gold); font-size: 1.15rem; margin-bottom: 8px;"><i class="fa-solid fa-bullseye"></i> Our Mission</h4>
+              <p style="color: var(--neutral-gray-medium); font-size: 0.85rem;">Delivering client success through meticulous surveying, transparent pricing, and responsive support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 80px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 50px; text-align: center;">
+        <div class="reveal">
+          <h3 style="color: var(--accent-gold); font-size: 2.5rem; font-family: var(--font-sans); font-weight:800; margin-bottom: 8px;">99.8%</h3>
+          <p style="color: var(--neutral-gray-medium); font-size: 0.9rem; text-transform:uppercase; letter-spacing:1px;">Client Satisfaction Rate</p>
+        </div>
+        <div class="reveal">
+          <h3 style="color: var(--accent-gold); font-size: 2.5rem; font-family: var(--font-sans); font-weight:800; margin-bottom: 8px;">Rs. 360B+</h3>
+          <p style="color: var(--neutral-gray-medium); font-size: 0.9rem; text-transform:uppercase; letter-spacing:1px;">Total Volume Vetted</p>
+        </div>
+        <div class="reveal">
+          <h3 style="color: var(--accent-gold); font-size: 2.5rem; font-family: var(--font-sans); font-weight:800; margin-bottom: 8px;">4,500+</h3>
+          <p style="color: var(--neutral-gray-medium); font-size: 0.9rem; text-transform:uppercase; letter-spacing:1px;">Estates & Lands Transacted</p>
+        </div>
+        <div class="reveal">
+          <h3 style="color: var(--accent-gold); font-size: 2.5rem; font-family: var(--font-sans); font-weight:800; margin-bottom: 8px;">100%</h3>
+          <p style="color: var(--neutral-gray-medium); font-size: 0.9rem; text-transform:uppercase; letter-spacing:1px;">Legal Vetted Guarantee</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       WHY CHOOSE US SECTION
+       ========================================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Why Choose Us</span>
+        <h2 class="section-title">The Landora Standard</h2>
+        <p class="section-desc">Operating at the intersection of luxury service and technical integrity.</p>
+      </div>
+
+      <div class="features-list">
+        <div class="feature-box reveal">
+          <div class="feature-icon"><i class="fa-solid fa-medal"></i></div>
+          <h3>Trusted Property Experts</h3>
+          <p>Our advisors hold decades of aggregated knowledge in zoning, residential design, and valuation portfolios.</p>
+        </div>
+        <div class="feature-box reveal">
+          <div class="feature-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <h3>100% Verified Listings</h3>
+          <p>Every listing undergoes structural reviews, title verification, and surveyor surveys before launch.</p>
+        </div>
+        <div class="feature-box reveal">
+          <div class="feature-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+          <h3>Transparent Transactions</h3>
+          <p>We eliminate hidden fees and broker margins, providing all closing cost schedules transparently.</p>
+        </div>
+        <div class="feature-box reveal">
+          <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>Best Market Prices</h3>
+          <p>Utilizing proprietary local data algorithms, we target listings priced correctly from day one.</p>
+        </div>
+        <div class="feature-box reveal">
+          <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+          <h3>Dedicated Support</h3>
+          <p>From initial touring through deed transfers, our client concierge desks remain active 24/7.</p>
+        </div>
+        <div class="feature-box reveal">
+          <div class="feature-icon"><i class="fa-solid fa-globe"></i></div>
+          <h3>Global Reach</h3>
+          <p>Connecting verified sellers with high-profile global investors looking for premium portfolio growth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SERVICES SECTION
+       ========================================================================== -->
+  <section class="section section-bg-dark" id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Our Capabilities</span>
+        <h2 class="section-title" style="color:var(--neutral-white);">Comprehensive Services</h2>
+        <p class="section-desc" style="color:var(--neutral-gray-medium);">Bespoke client solutions across residential, agricultural development, and commercial investments.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-house-circle-check"></i></div>
+          <h3>Property Sales</h3>
+          <p>End-to-end representation for high-end residential listings and structural acquisitions.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-mountain"></i></div>
+          <h3>Land Sales</h3>
+          <p>Acquiring, dividing, and preparing green development lands for estate construction projects.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-calculator"></i></div>
+          <h3>Property Valuation</h3>
+          <p>In-depth calculations based on comparative zoning, materials schedules, and future projections.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-chart-pie"></i></div>
+          <h3>Investment Consulting</h3>
+          <p>Strategic capital allocation advising for institutional commercial structures and syndicates.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-bullhorn"></i></div>
+          <h3>Property Marketing</h3>
+          <p>Global architectural photography campaigns, staging coordination, and digital reach outreach.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MORTGAGE CALCULATOR SECTION
+       ========================================================================== -->
+  <section class="section section-bg-light" id="calculator">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Financial Tools</span>
+        <h2 class="section-title">Mortgage Calculator</h2>
+        <p class="section-desc">Estimate your monthly luxury estate investment with our live calculations engine.</p>
+      </div>
+
+      <div class="mortgage-calculator-container reveal">
+        <div class="calculator-form">
+          <!-- Home Price slider -->
+          <div class="calculator-slider-group">
+            <div class="slider-label-row">
+              <span>Home Price</span>
+              <span id="calcPriceVal">Rs. 150,000,000</span>
+            </div>
+            <input type="range" class="calculator-input-range" id="calcPrice" min="2000000" max="2000000000" step="1000000" value="150000000">
+          </div>
+
+          <!-- Downpayment slider -->
+          <div class="calculator-slider-group">
+            <div class="slider-label-row">
+              <span>Down Payment <span id="calcDownPercent">(20%)</span></span>
+              <span id="calcDownVal">Rs. 30,000,000</span>
+            </div>
+            <input type="range" class="calculator-input-range" id="calcDown" min="5" max="80" step="5" value="20">
+          </div>
+
+          <!-- Interest rate slider -->
+          <div class="calculator-slider-group">
+            <div class="slider-label-row">
+              <span>Annual Interest Rate</span>
+              <span id="calcRateVal">12%</span>
+            </div>
+            <input type="range" class="calculator-input-range" id="calcRate" min="5" max="25" step="0.5" value="12">
+          </div>
+
+          <!-- Loan Term slider -->
+          <div class="calculator-slider-group">
+            <div class="slider-label-row">
+              <span>Loan Term</span>
+              <span id="calcTermVal">20 Years</span>
+            </div>
+            <input type="range" class="calculator-input-range" id="calcTerm" min="5" max="25" step="5" value="20">
+          </div>
+        </div>
+
+        <div class="calculator-results">
+          <span class="result-label">Estimated Payment</span>
+          <div class="result-payment" id="monthlyPaymentText">Rs. 1,321,390</div>
+          <span class="result-label" style="font-size:0.75rem; letter-spacing:1px;">Per Month (Principal & Interest)</span>
+          
+          <div class="calculator-pie" id="calculatorPie"></div>
+          
+          <div class="calculator-legend">
+            <div class="legend-item">
+              <span class="legend-dot dot-principal"></span>
+              <span>Principal Amount</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot dot-interest"></span>
+              <span>Total Interest</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       LATEST LISTINGS SECTION
+       ========================================================================== -->
+  <section class="section" id="latest">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Explore Properties</span>
+        <h2 class="section-title">Newest Additions</h2>
+        <p class="section-desc">Search and compare verified real estate listings. Click compare to match attributes side-by-side.</p>
+      </div>
+
+      <div class="property-grid" id="latestPropertyGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       TESTIMONIALS SECTION
+       ========================================================================== -->
+  <section class="section section-bg-light" style="padding-bottom: 80px;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Testimonials</span>
+        <h2 class="section-title">Client Success Stories</h2>
+      </div>
+
+      <div class="testimonials-slider reveal" id="testimonialsSlider">
+        <div class="testimonial-track" id="testimonialTrack">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+      <div class="slider-dots" id="testimonialDots">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       AGENT PROFILES SECTION
+       ========================================================================== -->
+  <section class="section" id="agents">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Expert Representatives</span>
+        <h2 class="section-title">Our Professional Advisors</h2>
+        <p class="section-desc">Dedicated specialists committed to transparent valuations and structural transaction safety.</p>
+      </div>
+
+      <div class="agent-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 800px; margin: 0 auto;">
+        <div class="agent-card reveal">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=200&h=200" alt="Asith Karunarathne" class="agent-photo">
+          <h3 class="agent-name">Asith Karunarathne</h3>
+          <span class="agent-role">Owner</span>
+          <div class="agent-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+          <div style="font-size:0.9rem; color:var(--neutral-gray-dark);">
+            <div style="margin-bottom: 6px;"><i class="fa-solid fa-phone" style="color:var(--accent-gold);"></i> 0771981239</div>
+            <div><i class="fa-solid fa-envelope" style="color:var(--accent-gold);"></i> infobusinessbyasi@gmail.com</div>
+          </div>
+        </div>
+
+        <div class="agent-card reveal">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200&h=200" alt="Ravindu Dineth" class="agent-photo">
+          <h3 class="agent-name">Ravindu Dineth</h3>
+          <span class="agent-role">Marketing Manager</span>
+          <div class="agent-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+          <div style="font-size:0.9rem; color:var(--neutral-gray-dark);">
+            <div style="margin-bottom: 6px;"><i class="fa-solid fa-phone" style="color:var(--accent-gold);"></i> 0785165910</div>
+            <div><i class="fa-solid fa-envelope" style="color:var(--accent-gold);"></i> infobusinessbyasi@gmail.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BLOG & INSIGHTS SECTION
+       ========================================================================== -->
+  <section class="section section-bg-light" id="blog">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Real Estate Insights</span>
+        <h2 class="section-title">Latest Editorial & News</h2>
+        <p class="section-desc">Market trends reports, development legal guidance, and architectural innovations.</p>
+      </div>
+
+      <div class="blog-grid">
+        <div class="blog-card reveal">
+          <div class="blog-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=600&h=400" alt="Land plot analysis" class="blog-img">
+          </div>
+          <div class="blog-info">
+            <div class="blog-meta">
+              <span><i class="fa-solid fa-calendar"></i> June 18, 2026</span>
+              <span><i class="fa-solid fa-clock"></i> 5 min read</span>
+            </div>
+            <h3 class="blog-title">Understanding Premium Land Investment in 2026</h3>
+            <p class="blog-excerpt">With urban sprawl accelerating, identifying key high-yield suburban parcels is the ultimate wealth builder. Here is what to look for...</p>
+            <a href="#" class="blog-readmore">Read Article <i class="fa-solid fa-arrow-right-long"></i></a>
+          </div>
+        </div>
+
+        <div class="blog-card reveal">
+          <div class="blog-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600&h=400" alt="Villa exterior architecture" class="blog-img">
+          </div>
+          <div class="blog-info">
+            <div class="blog-meta">
+              <span><i class="fa-solid fa-calendar"></i> May 24, 2026</span>
+              <span><i class="fa-solid fa-clock"></i> 4 min read</span>
+            </div>
+            <h3 class="blog-title">Inside Modernist Architecture: Designing for Wellness</h3>
+            <p class="blog-excerpt">Explore how high-end villas integrate natural lighting, indoor plants, and flow-through ventilation to enhance living quality...</p>
+            <a href="#" class="blog-readmore">Read Article <i class="fa-solid fa-arrow-right-long"></i></a>
+          </div>
+        </div>
+
+        <div class="blog-card reveal">
+          <div class="blog-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=600&h=400" alt="Corporate skyscrapers" class="blog-img">
+          </div>
+          <div class="blog-info">
+            <div class="blog-meta">
+              <span><i class="fa-solid fa-calendar"></i> April 12, 2026</span>
+              <span><i class="fa-solid fa-clock"></i> 6 min read</span>
+            </div>
+            <h3 class="blog-title">Commercial Real Estate: The Flight to Premium Assets</h3>
+            <p class="blog-excerpt">Why institutional capital is liquidating B-grade offices and reallocating to ultra-modern, carbon-neutral commercial hubs...</p>
+            <a href="#" class="blog-readmore">Read Article <i class="fa-solid fa-arrow-right-long"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CONTACT & MAP SECTION
+       ========================================================================== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Reach Out</span>
+        <h2 class="section-title">Contact Our Offices</h2>
+        <p class="section-desc">Schedule private showings, request developer consultation, or query listings.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 40px;">
+        <!-- Contact details & Map -->
+        <div class="reveal" style="display:flex; flex-direction:column; gap:30px;">
+          <div style="background-color:var(--primary-deep); color:#fff; padding:30px; border-radius:var(--radius-md); border: 1px solid var(--accent-gold-light);">
+            <h3 style="color:var(--accent-gold); margin-bottom: 20px;">Landora Headquarters</h3>
+            <ul style="display:flex; flex-direction:column; gap:16px; font-size:0.95rem;">
+              <li style="display:flex; align-items:flex-start; gap:12px;">
+                <i class="fa-solid fa-location-dot" style="color:var(--accent-gold); margin-top:4px;"></i>
+                <span>No. 45, Kandy Road,<br>Kandy, Sri Lanka</span>
+              </li>
+              <li style="display:flex; align-items:center; gap:12px;">
+                <i class="fa-solid fa-phone" style="color:var(--accent-gold);"></i>
+                <span>0771981239 / 0785165910</span>
+              </li>
+              <li style="display:flex; align-items:center; gap:12px;">
+                <i class="fa-solid fa-envelope" style="color:var(--accent-gold);"></i>
+                <span>infobusinessbyasi@gmail.com</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Mock Map -->
+          <div class="mock-map" style="flex-grow:1; min-height:220px;">
+            <div class="mock-map-bg"></div>
+            <div class="mock-map-marker" style="color:var(--accent-gold-bright);"><i class="fa-solid fa-building-circle-check"></i></div>
+            <div style="position: absolute; bottom: 10px; left: 10px; background-color: rgba(10,17,40,0.85); color: #fff; padding: 4px 8px; font-size: 0.75rem; border-radius: 4px;">
+              Headquarters location - Kandy, Sri Lanka
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="reveal" style="background-color: var(--neutral-white); padding: 40px; border-radius: var(--radius-md); border:1px solid var(--neutral-gray-light); box-shadow:var(--shadow-sm);">
+          <h3 style="font-family: var(--font-serif); font-size:1.6rem; margin-bottom: 24px; color:var(--primary-deep);">Send Message</h3>
+          <form id="contactForm" style="display:flex; flex-direction:column; gap:16px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div class="form-group">
+                <label for="contactName">Full Name</label>
+                <input type="text" id="contactName" class="form-input" placeholder="e.g. John Doe" required>
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email Address</label>
+                <input type="email" id="contactEmail" class="form-input" placeholder="e.g. john@email.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contactSubject">Subject</label>
+              <input type="text" id="contactSubject" class="form-input" placeholder="e.g. Inquiring about Meadowlands plot" required>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" class="form-input" rows="5" placeholder="Write details here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="align-self:flex-start; margin-top:10px;">
+              Send Inquiry Message <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#" class="logo footer-logo">
+            <div class="logo-icon">L</div>
+            <div class="logo-text">LANDORA<span>PROPERTIES</span></div>
+          </a>
+          <p class="footer-about-text">
+            Operating high-fidelity transaction vetting and advisory for premium villas, penthouses, commercial headquarters, and developmental acreage.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Home</a></li>
+            <li><a href="#featured" class="footer-link">Featured Listings</a></li>
+            <li><a href="#latest" class="footer-link">Property Search</a></li>
+            <li><a href="#about" class="footer-link">About Vetting</a></li>
+            <li><a href="#calculator" class="footer-link">Financial Tools</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="#services" class="footer-link">Property Sales</a></li>
+            <li><a href="#services" class="footer-link">Land Acquisitions</a></li>
+            <li><a href="#services" class="footer-link">Asset Valuations</a></li>
+            <li><a href="#services" class="footer-link">Investment Advising</a></li>
+            <li><a href="#services" class="footer-link">Estate Marketing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Corporate Info</h4>
+          <ul class="footer-info">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>No. 45, Kandy Road,<br>Kandy, Sri Lanka</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>0771981239 / 0785165910</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>infobusinessbyasi@gmail.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © 2026 Landora Properties. All Rights Reserved. Vetted Integrity.</p>
+        <div class="footer-legal-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Zoning Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MODALS, DRAWERS & FLOATING WIDGETS
+       ========================================================================== -->
+
+  <!-- Property Details Modal -->
+  <div class="modal-overlay" id="propertyDetailsModal">
+    <div class="modal-box">
+      <!-- Rendered via JS -->
+    </div>
+  </div>
+
+  <!-- Authentication Modal (Login/Register) -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box" style="max-width:450px; padding:40px;">
+      <button class="modal-close" id="authModalClose"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="auth-tabs">
+        <div class="auth-tab active" data-tab="login">Login</div>
+        <div class="auth-tab" data-tab="register">Register</div>
+      </div>
+
+      <!-- Login Form Panel -->
+      <div class="auth-form-panel active">
+        <form id="loginForm" style="display:flex; flex-direction:column; gap:16px;">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" class="form-input" placeholder="e.g. client@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">Login Account</button>
+        </form>
+      </div>
+
+      <!-- Register Form Panel -->
+      <div class="auth-form-panel">
+        <form id="registerForm" style="display:flex; flex-direction:column; gap:16px;">
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" class="form-input" placeholder="e.g. Jane Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" class="form-input" placeholder="e.g. client@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" class="form-input" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">Register Vetted Profile</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer (Overlay Wrapper) -->
+  <div class="drawer-overlay" id="wishlistOverlay">
+    <div class="drawer" id="wishlistDrawer">
+      <div class="drawer-header">
+        <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color:var(--primary-deep);"><i class="fa-solid fa-heart" style="color:#ef4444;"></i> Saved Wishlist</h3>
+        <i class="fa-solid fa-xmark drawer-close" id="wishlistClose"></i>
+      </div>
+      <div class="drawer-content" id="wishlistContent">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison Drawer (Sticky Bottom Panel) -->
+  <div class="comparison-drawer" id="comparisonDrawer">
+    <div class="comparison-drawer-container">
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <span style="font-weight:700; color:var(--accent-gold); font-size:0.95rem;">Property Comparison List</span>
+        <span style="font-size:0.8rem; color:var(--neutral-gray-medium);">Compare up to 3 selected listings side-by-side</span>
+      </div>
+      
+      <div class="comparison-drawer-items" id="comparisonBubbles">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div class="comparison-actions">
+        <button class="btn btn-primary btn-sm" id="compareTriggerBtn" disabled style="opacity: 0.5;">
+          Compare Selected <i class="fa-solid fa-scale-balanced"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison Table Modal -->
+  <div class="modal-overlay" id="comparisonModal">
+    <div class="modal-box comparison-modal-box">
+      <button class="modal-close" id="comparisonModalClose"><i class="fa-solid fa-xmark"></i></button>
+      <div class="comparison-table-wrapper">
+        <h2>Side-by-Side Comparison</h2>
+        <div style="overflow-x: auto;">
+          <table class="comparison-table">
+            <tbody id="comparisonTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Floating Live Chat Widget -->
+  <div class="whatsapp-widget">
+    <button class="whatsapp-btn" id="whatsappToggle" aria-label="Open WhatsApp Live Chat">
+      <i class="fa-brands fa-whatsapp"></i>
+    </button>
+    <div class="whatsapp-chat-box" id="whatsappChatBox">
+      <div class="whatsapp-header">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100&h=100" alt="Agent Chat Representative" class="whatsapp-agent-img">
+        <div class="whatsapp-agent-info">
+          <h4>Landora Concierge</h4>
+          <span><i class="fa-solid fa-circle" style="color:#25d366; font-size:0.5rem;"></i> Active Assistance</span>
+        </div>
+      </div>
+      <div class="whatsapp-chat-body" id="whatsappChatBody">
+        <div class="chat-bubble agent">
+          Hello! Thank you for visiting Landora Properties. How can I help you find your dream property today?
+        </div>
+        <div style="text-align: center; margin: 10px 0;">
+          <a href="https://wa.me/94771981239" target="_blank" class="btn btn-primary btn-sm" style="background-color:#25d366; border-color:#25d366; color:#fff; font-size:0.8rem; padding: 6px 12px;">
+            <i class="fa-brands fa-whatsapp"></i> Chat directly on WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="whatsapp-input-row">
+        <input type="text" class="whatsapp-input" id="whatsappInput" placeholder="Type your message...">
+        <button class="whatsapp-send" id="whatsappSend" aria-label="Send WhatsApp message"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Javascript modules -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

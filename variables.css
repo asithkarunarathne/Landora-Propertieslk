@@ -1,0 +1,107 @@
+/* Landora Properties Design System Variables */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+:root {
+  /* Color Palette */
+  --primary-deep: #0a1128;       /* Deep Luxury Blue */
+  --primary-slate: #0f172a;      /* Secondary Dark slate */
+  --primary-light-slate: #1e293b;/* Component Dark backgrounds */
+  --primary-accent-dark: #111827;/* Rich dark backdrop */
+  
+  --accent-gold: #c5a880;        /* Muted Elegant Gold */
+  --accent-gold-bright: #d4af37; /* Bright Metallic Gold */
+  --accent-gold-hover: #b0936b;  /* Darker Gold for hover states */
+  --accent-gold-light: rgba(197, 168, 128, 0.15); /* Light gold wash */
+  --accent-gold-glow: rgba(197, 168, 128, 0.4);   /* Soft glow shadow */
+  
+  --neutral-light: #f8fafc;      /* Crisp Warm White background */
+  --neutral-white: #ffffff;      /* Pure white */
+  --neutral-gray-light: #f1f5f9; /* Warm border/light backgrounds */
+  --neutral-gray-medium: #94a3b8;/* Muted text */
+  --neutral-gray-dark: #475569;  /* Secondary text */
+  
+  --state-success: #10b981;      /* Green for active/verified */
+  --state-error: #ef4444;        /* Red for alerts */
+  
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Layout Spaces */
+  --container-width: 1280px;
+  
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 30px;
+  --radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 20px rgba(10, 17, 40, 0.06);
+  --shadow-lg: 0 20px 40px rgba(10, 17, 40, 0.12);
+  --shadow-gold: 0 10px 25px rgba(197, 168, 128, 0.25);
+  
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reset and Global Base Settings */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--neutral-light);
+  color: var(--primary-slate);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--primary-deep);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
